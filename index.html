@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Elective Recommendation System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 8 L20 20 L28 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-name">Elective<span class="brand-accent">Compass</span></span>
+    </div>
+    <nav class="site-nav" aria-label="Section navigation">
+      <a href="#profile">Profile</a>
+      <a href="#electives">Electives</a>
+      <a href="#results">Results</a>
+      <a href="#top3">Top Picks</a>
+      <a href="#whatif">What&#8209;If</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Smart Elective Recommendation System</p>
+      <h1>Find the Right Elective<br>for Your Career</h1>
+      <p class="hero-subtitle">
+        Tell us your interests, skills, career goal, and academic record — our matching
+        engine scores every elective against your profile and charts the courses most
+        likely to move your career forward.
+      </p>
+      <a href="#profile" class="btn btn-primary">Build My Profile</a>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <!-- Signature compass graphic representing navigating course choices toward a career -->
+      <svg viewBox="0 0 320 320" class="compass-svg">
+        <defs>
+          <linearGradient id="compassGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5B5FEF"/>
+            <stop offset="100%" stop-color="#00B8A9"/>
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="140" fill="none" stroke="url(#compassGrad)" stroke-width="1.5" opacity="0.5"/>
+        <circle cx="160" cy="160" r="105" fill="none" stroke="url(#compassGrad)" stroke-width="1" opacity="0.35"/>
+        <circle cx="160" cy="160" r="70" fill="none" stroke="url(#compassGrad)" stroke-width="1" opacity="0.25"/>
+        <g class="compass-ticks" stroke="#1B1B3A" stroke-width="1" opacity="0.25">
+          <line x1="160" y1="18" x2="160" y2="34"/>
+          <line x1="160" y1="286" x2="160" y2="302"/>
+          <line x1="18" y1="160" x2="34" y2="160"/>
+          <line x1="286" y1="160" x2="302" y2="160"/>
+        </g>
+        <polygon points="160,60 176,160 160,260 144,160" fill="url(#compassGrad)" class="compass-needle"/>
+        <circle cx="160" cy="160" r="10" fill="#1B1B3A"/>
+        <text x="160" y="46" text-anchor="middle" class="compass-label">GOAL</text>
+        <text x="160" y="282" text-anchor="middle" class="compass-label compass-label-dim">PROFILE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ STUDENT PROFILE ============ -->
+<section id="profile" class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Step 1</p>
+    <h2 class="section-title">Build Your Student Profile</h2>
+    <p class="section-lead">This information drives every score you'll see below. Nothing leaves your browser.</p>
+
+    <form id="profileForm" class="profile-card" novalidate>
+
+      <div class="field">
+        <label for="studentName">Student name</label>
+        <input type="text" id="studentName" name="studentName" placeholder="e.g. Ananya Rao" autocomplete="name" />
+        <p class="field-error" id="err-name" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label>Interests <span class="field-hint">(choose all that apply)</span></label>
+        <div class="chip-group" id="interestChips" data-group="interests"></div>
+        <p class="field-error" id="err-interests" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label>Skills <span class="field-hint">(choose all that apply)</span></label>
+        <div class="chip-group" id="skillChips" data-group="skills"></div>
+        <p class="field-error" id="err-skills" role="alert"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="careerGoal">Career goal</label>
+          <select id="careerGoal" name="careerGoal">
+            <option value="">Select a career goal</option>
+          </select>
+          <p class="field-error" id="err-career" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="academicScore">Previous academic performance <span class="field-hint">(0–100%)</span></label>
+          <input type="number" id="academicScore" name="academicScore" min="0" max="100" placeholder="e.g. 78" />
+          <p class="field-error" id="err-academic" role="alert"></p>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-wide" id="submitBtn">Get My Recommendations</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ AVAILABLE ELECTIVES ============ -->
+<section id="electives" class="section section-muted">
+  <div class="section-inner">
+    <p class="section-eyebrow">Catalog</p>
+    <h2 class="section-title">Available Elective Courses</h2>
+    <p class="section-lead">Fifteen electives are in the catalog. Once you submit your profile, each card below fills in with your personal match score.</p>
+    <div class="elective-grid" id="electiveGrid"></div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATION RESULTS ============ -->
+<section id="results" class="section">
+  <div class="section-inner">
+    <p class="section-eyebrow">Step 2</p>
+    <h2 class="section-title">Your Ranked Recommendations</h2>
+    <p class="section-lead">Every elective, ranked highest suitability first.</p>
+    <div id="resultsEmpty" class="empty-state">
+      <p>No recommendations yet. Fill out your profile above and click <strong>“Get My Recommendations”</strong> to see your personalized ranking here.</p>
+    </div>
+    <ol class="ranking-list" id="rankingList" hidden></ol>
+  </div>
+</section>
+
+<!-- ============ TOP 3 RECOMMENDATIONS ============ -->
+<section id="top3" class="section section-spotlight">
+  <div class="section-inner">
+    <p class="section-eyebrow">Step 3</p>
+    <h2 class="section-title">Your Top 3 Recommended Electives</h2>
+    <p class="section-lead">A closer look at your strongest matches, and exactly why they fit.</p>
+    <div id="top3Empty" class="empty-state">
+      <p>Your top picks will appear here once recommendations are generated.</p>
+    </div>
+    <div class="top3-grid" id="top3Grid" hidden></div>
+  </div>
+</section>
+
+<!-- ============ SCORE BREAKDOWN ============ -->
+<section id="breakdown" class="section section-muted">
+  <div class="section-inner">
+    <p class="section-eyebrow">Detail</p>
+    <h2 class="section-title">Score Breakdown</h2>
+    <p class="section-lead">How each top pick's final suitability score was built.</p>
+    <div id="breakdownEmpty" class="empty-state">
+      <p>Score breakdowns will appear here after you get your recommendations.</p>
+    </div>
+    <div class="breakdown-list" id="breakdownList" hidden></div>
+  </div>
+</section>
+
+<!-- ============ WHAT-IF CAREER CHANGE ============ -->
+<section id="whatif" class="section section-spotlight">
+  <div class="section-inner">
+    <p class="section-eyebrow">Step 4</p>
+    <h2 class="section-title">What&#8209;If Career Change</h2>
+    <p class="section-lead">Curious how your recommendations would shift with a different career goal? Compare before and after, instantly.</p>
+
+    <div id="whatifLocked" class="empty-state">
+      <p>Generate your recommendations first — then you can explore how a different career goal would change them.</p>
+    </div>
+
+    <div id="whatifPanel" hidden>
+      <div class="whatif-controls">
+        <div class="whatif-current">
+          <span class="whatif-label">Current career goal</span>
+          <span class="whatif-value" id="currentGoalDisplay">—</span>
+        </div>
+        <div class="field whatif-select-field">
+          <label for="whatifGoal">What if I choose a different career?</label>
+          <select id="whatifGoal">
+            <option value="">Select a career goal</option>
+          </select>
+        </div>
+        <button class="btn btn-secondary" id="whatifBtn">See What Changes</button>
+      </div>
+
+      <p class="whatif-message" id="whatifMessage" hidden></p>
+
+      <div class="whatif-compare" id="whatifCompare" hidden>
+        <div class="whatif-column">
+          <h3>Before <span class="whatif-goal-tag" id="beforeGoalTag"></span></h3>
+          <ol class="whatif-mini-list" id="beforeList"></ol>
+        </div>
+        <div class="whatif-column">
+          <h3>After <span class="whatif-goal-tag whatif-goal-tag-accent" id="afterGoalTag"></span></h3>
+          <ol class="whatif-mini-list" id="afterList"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Smart Elective Recommendation System — runs entirely in your browser. No data leaves this page.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
